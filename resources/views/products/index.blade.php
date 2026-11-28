@@ -10,7 +10,7 @@
     <div class="w-full max-w-6xl mx-auto p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
             <h1 class="text-xl sm:text-2xl font-bold">Tabel Buku</h1>
-            <button onclick="toggle_modal()" class="w-full sm:w-auto bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+            <button onclick="toggle_modal()" class="w-full sm:w-auto bg-green-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
                 Tambah Barang
             </button>
         </div>
