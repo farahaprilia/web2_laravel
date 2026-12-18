@@ -4,7 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class product extends Model
+/**
+ * @property int $id
+ * @property string $nama_produk
+ * @property int|string $stok
+ * @property int $harga
+ * @property string|null $deskripsi
+ */
+class Product extends Model
 {
     protected $fillable = [
         'nama_produk',

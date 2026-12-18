@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
-
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -14,8 +14,16 @@ class ProductController extends Controller
     public function index()
     {
         //
-        $products = \App\Models\Product::all();
+        $products = Product::all();
         return view('products.index', compact('products'));
+    }
+
+    public function downloadPdf()
+    {
+        $products = Product::all();
+
+        return Pdf::loadView('products.product_pdf', compact('products'))
+            ->download('laporan-data-produk.pdf');
     }
 
     /**
@@ -31,14 +39,14 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-         $validatedData = $request->validate([
+         $request->validate([
             'nama_produk' => 'required|string|max:255',
             'stok' => 'required|integer',
             'harga' => 'required|numeric',
             'deskripsi' => 'nullable|string',
         ]);
 
-         \App\Models\Product::create($request->all());
+         Product::create($request->all());
         return redirect()->back()->with('success', 'Barang Berhasil Ditambahkan.');
     }
 
@@ -63,7 +71,17 @@ class ProductController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'nama_produk' => 'required|string|max:255',
+            'stok' => 'required|integer',
+            'harga' => 'required|numeric',
+            'deskripsi' => 'nullable|string',
+        ]);
+
+        $product = Product::findOrFail($id);
+        $product->update($request->all());
+
+        return redirect()->route('products.index')->with('success', 'Barang Berhasil Diperbarui.');
     }
 
     /**
@@ -71,6 +89,9 @@ class ProductController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $product->delete();
+
+        return redirect()->route('products.index')->with('success', 'Barang Berhasil Dihapus.');
     }
 }
